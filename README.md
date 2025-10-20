@@ -71,8 +71,11 @@ This will:
 5. Detect debugging code (dd(), console.log(), etc.)
 6. Identify unnecessary comments that should be self-documenting code
 7. Identify security concerns and code quality issues
+8. **Generate a detailed `CODE_REVIEW.md` file** with all findings
 
 You can optionally specify a base branch: `/code-review main` or specific files: `/code-review main app/Http/Controllers/UserController.php`
+
+The review will be saved to `CODE_REVIEW.md` in your project root with a detailed report you can reference, share, or attach to merge requests.
 
 ### What the Review Checks
 
@@ -100,28 +103,58 @@ You can optionally specify a base branch: `/code-review main` or specific files:
 
 ### Example Output
 
+After running `/code-review`, you'll see a terminal summary and a detailed `CODE_REVIEW.md` file will be created:
+
+**Terminal:**
 ```
-Critical Issues
+✅ Code review complete!
 
-1. app/Http/Controllers/UserController.php:45
-   - Problem: No authorization check before deleting user
-   - Why: Security vulnerability - any user can delete others
-   - Fix: Add $this->authorize('delete', $user);
-   - Priority: Critical
+📄 Review saved to: CODE_REVIEW.md
 
-Important Improvements
+Summary:
+- Files reviewed: 5
+- [CRITICAL]: 2 issues
+- [IMPORTANT]: 3 issues
+- [SUGGESTION]: 1 issue
 
-1. resources/js/Pages/Dashboard.vue:23
-   - Problem: Using axios to fetch data
-   - Why: Should use Inertia for all data in VILT stack
-   - Fix: Pass data as props from Laravel controller
-   - Priority: Important
+⚠️ Action required: Fix 2 critical issues before merge
 
-2. resources/js/Components/UserForm.vue:67
-   - Problem: Hardcoded string "Save Changes"
-   - Why: Not translatable for multi-language support
-   - Fix: Replace with {{ $t('common.save_changes') }}
-   - Priority: Important
+Open CODE_REVIEW.md for detailed findings and fixes.
+```
+
+**CODE_REVIEW.md:**
+```markdown
+# Code Review Report
+
+**Date**: 2025-01-15 14:30
+**Branch**: feature/user-management
+**Base Branch**: main
+**Files Reviewed**: 5 files
+
+## File: `app/Http/Controllers/UserController.php`
+
+### Line 45: [CRITICAL] Missing Authorization
+**Issue Type**: Security
+**Problem**: No authorization check before deleting user
+**Why it matters**: Security vulnerability - any authenticated user can delete other users
+**Fix**:
+\`\`\`php
+public function destroy(User $user)
+{
+    $this->authorize('delete', $user);
+    $user->delete();
+    return redirect()->route('users.index');
+}
+\`\`\`
+
+## File: `resources/js/Pages/Dashboard.vue`
+
+### Line 23: [IMPORTANT] Improper Inertia Usage
+**Issue Type**: Inertia
+**Problem**: Using axios to fetch data instead of Inertia
+**Why it matters**: Should use Inertia for all data fetching in VILT stack
+**Fix**:
+Pass data as props from Laravel controller instead of client-side fetching
 ```
 
 ## Customizing the Plugin
@@ -228,6 +261,13 @@ To add a new plugin to this marketplace:
 - Use the review to learn VILT patterns
 - Customize the plugin as you discover team-specific patterns
 
+**Working with CODE_REVIEW.md**
+- The file is created/overwritten each time you run `/code-review`
+- Add `CODE_REVIEW.md` to `.gitignore` to avoid committing review files
+- Or commit it to track review history and share with your team
+- Archive previous reviews by renaming: `mv CODE_REVIEW.md reviews/review-2025-01-15.md`
+- Attach it to merge requests for reviewer context
+
 **Common Customizations**
 - Add project-specific translation patterns
 - Include custom validation rules
@@ -243,6 +283,12 @@ For issues or suggestions:
 4. Share improvements with the team via GitLab
 
 ## Version History
+
+**1.2.1** - Markdown file output
+- Reviews are now saved to `CODE_REVIEW.md` in project root
+- Terminal shows concise summary with file location
+- Detailed findings in persistent markdown file
+- Easy to share, attach to MRs, or track over time
 
 **1.2.0** - Agent-based architecture
 - Converted to specialized `vilt-reviewer` agent for enhanced expertise

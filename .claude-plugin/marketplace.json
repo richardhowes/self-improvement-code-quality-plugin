@@ -8,8 +8,8 @@
   "plugins": [
     {
       "name": "code-review",
-      "description": "VILT stack code reviewer powered by specialized vilt-reviewer agent for branch-scoped reviews with VILT best practices enforcement",
-      "version": "1.2.0",
+      "description": "VILT stack code reviewer powered by specialized vilt-reviewer agent. Generates CODE_REVIEW.md file with detailed findings for branch-scoped reviews",
+      "version": "1.2.1",
       "source": "./code-review",
       "author": {
         "name": "ResRequest Team"
