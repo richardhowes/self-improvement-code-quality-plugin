@@ -1,0 +1,14 @@
+{
+  "name": "code-review",
+  "version": "1.0.0",
+  "description": "VILT stack code reviewer that enforces best practices for Vue, Inertia, Laravel, and Tailwind. Checks for proper Inertia usage (avoiding axios), identifies hardcoded user-facing strings that should be in translation files, and validates VILT conventions.",
+  "author": {
+    "name": "ResRequest Team"
+  },
+  "commands": {
+    "path": "commands"
+  },
+  "skills": {
+    "path": "skills"
+  }
+}
