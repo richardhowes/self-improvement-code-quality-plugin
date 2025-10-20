@@ -18,16 +18,25 @@ Automated code reviewer specialized in VILT stack best practices:
 
 ### 1. Add the ResRequest Marketplace
 
-From your project directory in Claude Code:
+**Option A: From GitLab (Recommended for teams)**
 
 ```bash
-/plugin marketplace add /Users/richardhowes/dev/resrequest-plugins
+/plugin marketplace add https://gitlab.com/resrequest/resrequest-plugins
 ```
 
-For team members (once pushed to GitLab):
+**Option B: Local development**
+
+If you've cloned the repository locally, add it from your local path:
 
 ```bash
-/plugin marketplace add gitlab.com/resrequest/resrequest-plugins
+# macOS/Linux
+/plugin marketplace add ~/path/to/resrequest-plugins
+
+# Windows
+/plugin marketplace add C:\path\to\resrequest-plugins
+
+# Or use absolute path from anywhere
+/plugin marketplace add /absolute/path/to/resrequest-plugins
 ```
 
 ### 2. Install the Code Review Plugin
