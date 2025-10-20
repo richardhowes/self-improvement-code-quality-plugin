@@ -9,9 +9,10 @@ Claude Code plugins for ResRequest development, providing code quality tools and
 Automated code reviewer specialized in VILT stack best practices:
 - **Vue 3**: Composition API, component structure, TypeScript
 - **Inertia.js**: Proper usage patterns, form handling, avoiding axios
-- **Laravel**: RESTful routes, validation, Eloquent, security
+- **Laravel**: RESTful routes, validation, Eloquent, security, coding standards
 - **Tailwind CSS**: Utility-first approach, responsive design
 - **Translation Detection**: Flags hardcoded user-facing strings
+- **Code Cleanliness**: Detects debugging code and unnecessary comments
 
 ## Installation
 
@@ -54,11 +55,15 @@ Simply run the slash command:
 ```
 
 This will:
-1. Analyze your current git changes
-2. Review code against VILT best practices
+1. Analyze all changes in your current branch (committed + uncommitted)
+2. Review code against VILT best practices and Laravel coding standards
 3. Flag hardcoded strings that should be translated
 4. Check for axios usage (should use Inertia instead)
-5. Identify security concerns and code quality issues
+5. Detect debugging code (dd(), console.log(), etc.)
+6. Identify unnecessary comments that should be self-documenting code
+7. Identify security concerns and code quality issues
+
+You can optionally specify a base branch: `/code-review main` or specific files: `/code-review main app/Http/Controllers/UserController.php`
 
 ### What the Review Checks
 
@@ -80,6 +85,9 @@ This will:
 - Proper validation and error handling
 - Security vulnerabilities (XSS, SQL injection, auth)
 - Performance issues (N+1 queries)
+- Debugging code detection (dd(), dump(), console.log())
+- Unnecessary comments (prefers self-documenting code)
+- Laravel coding standards compliance
 
 ### Example Output
 
@@ -115,21 +123,20 @@ The review behavior is defined in:
 
 ```
 code-review/
-├── commands/code-review.md        # Main command prompt
-└── skills/vilt-reviewer.md        # Detailed review logic
+└── commands/code-review.md        # Main command with review criteria
 ```
 
 To customize:
-1. Edit the markdown files to adjust review criteria
+1. Edit `code-review/commands/code-review.md` to adjust review criteria
 2. Changes take effect immediately (no reinstall needed)
 3. Commit and push changes to share with team
 
 ### Adding New Checks
 
-Edit `skills/vilt-reviewer.md` and add your criteria to the relevant section. For example:
+Edit `commands/code-review.md` and add your criteria to the relevant section. For example:
 
 ```markdown
-#### Custom Business Rules
+### 8. Custom Business Rules
 - Check for proper error logging
 - Verify API rate limiting on public endpoints
 - Ensure all database queries use indexes
@@ -163,10 +170,8 @@ resrequest-plugins/
 ├── code-review/                   # First plugin
 │   ├── .claude-plugin/
 │   │   └── plugin.json           # Plugin metadata
-│   ├── commands/
-│   │   └── code-review.md        # Slash command
-│   └── skills/
-│       └── vilt-reviewer.md      # Review agent logic
+│   └── commands/
+│       └── code-review.md        # Slash command with review logic
 └── README.md                      # This file
 ```
 
@@ -214,10 +219,17 @@ To add a new plugin to this marketplace:
 
 For issues or suggestions:
 1. Check the plugin files to understand the review logic
-2. Edit `skills/vilt-reviewer.md` to customize behavior
+2. Edit `commands/code-review.md` to customize behavior
 3. Share improvements with the team via GitLab
 
 ## Version History
+
+**1.1.0** - Enhanced review capabilities
+- Added debugging code detection (dd(), console.log(), etc.)
+- Added unnecessary comment detection for self-documenting code
+- Explicit branch-only scope (reviews committed + uncommitted changes)
+- Laravel coding standards integration
+- Support for base branch and file path arguments
 
 **1.0.0** - Initial release
 - VILT stack code review

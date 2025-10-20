@@ -8,12 +8,9 @@
   "plugins": [
     {
       "name": "code-review",
-      "description": "VILT stack code reviewer that checks for best practices, Inertia usage, and hardcoded user-facing strings",
-      "version": "1.0.0",
-      "source": {
-        "type": "path",
-        "path": "./code-review"
-      },
+      "description": "VILT stack code reviewer that checks for best practices, Inertia usage, hardcoded user-facing strings, debugging code, and unnecessary comments",
+      "version": "1.1.0",
+      "source": "./code-review",
       "author": {
         "name": "ResRequest Team"
       },
