@@ -1,7 +1,7 @@
 {
   "name": "code-review",
-  "version": "1.1.0",
-  "description": "VILT stack code reviewer that enforces best practices for Vue, Inertia, Laravel, and Tailwind. Reviews only files changed in current branch. Checks for proper Inertia usage (avoiding axios), identifies hardcoded user-facing strings that should be in translation files, flags debugging code and unnecessary comments, and validates VILT conventions.",
+  "version": "1.2.0",
+  "description": "VILT stack code reviewer powered by a specialized vilt-reviewer agent. Enforces best practices for Vue, Inertia, Laravel, and Tailwind. Reviews only files changed in current branch. Checks for proper Inertia usage (avoiding axios), identifies hardcoded user-facing strings, flags debugging code and unnecessary comments, and validates Laravel coding standards.",
   "author": {
     "name": "ResRequest Team"
   }

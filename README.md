@@ -6,7 +6,7 @@ Claude Code plugins for ResRequest development, providing code quality tools and
 
 ### Code Review Plugin
 
-Automated code reviewer specialized in VILT stack best practices:
+Automated code reviewer powered by a specialized **vilt-reviewer agent** for VILT stack best practices:
 - **Vue 3**: Composition API, component structure, TypeScript
 - **Inertia.js**: Proper usage patterns, form handling, avoiding axios
 - **Laravel**: RESTful routes, validation, Eloquent, security, coding standards
@@ -128,27 +128,35 @@ Important Improvements
 
 ### Editing Review Criteria
 
-The review behavior is defined in:
+The review behavior is defined in the specialized agent:
 
 ```
 code-review/
-└── commands/code-review.md        # Main command with review criteria
+├── agents/vilt-reviewer.md        # Agent with detailed review instructions
+└── commands/code-review.md        # Command that delegates to agent
 ```
 
 To customize:
-1. Edit `code-review/commands/code-review.md` to adjust review criteria
-2. Changes take effect immediately (no reinstall needed)
-3. Commit and push changes to share with team
+1. Edit `code-review/agents/vilt-reviewer.md` to adjust review criteria and agent behavior
+2. Edit `code-review/commands/code-review.md` to change how the command invokes the agent
+3. Changes take effect immediately (no reinstall needed)
+4. Commit and push changes to share with team
+
+The agent-based architecture provides:
+- Separate context window for reviews (doesn't clutter main conversation)
+- More detailed system prompts with VILT expertise
+- Reusable across multiple ResRequest projects
 
 ### Adding New Checks
 
-Edit `commands/code-review.md` and add your criteria to the relevant section. For example:
+Edit `agents/vilt-reviewer.md` and add your criteria to the relevant section. For example:
 
 ```markdown
 ### 8. Custom Business Rules
 - Check for proper error logging
 - Verify API rate limiting on public endpoints
 - Ensure all database queries use indexes
+- Validate ResRequest-specific naming conventions
 ```
 
 ## Development Workflow
@@ -179,8 +187,10 @@ resrequest-plugins/
 ├── code-review/                   # First plugin
 │   ├── .claude-plugin/
 │   │   └── plugin.json           # Plugin metadata
+│   ├── agents/
+│   │   └── vilt-reviewer.md      # Specialized VILT review agent
 │   └── commands/
-│       └── code-review.md        # Slash command with review logic
+│       └── code-review.md        # Slash command that delegates to agent
 └── README.md                      # This file
 ```
 
@@ -227,11 +237,19 @@ To add a new plugin to this marketplace:
 ## Support
 
 For issues or suggestions:
-1. Check the plugin files to understand the review logic
-2. Edit `commands/code-review.md` to customize behavior
-3. Share improvements with the team via GitLab
+1. Check `agents/vilt-reviewer.md` to understand the review logic
+2. Edit the agent file to customize review criteria and behavior
+3. Edit `commands/code-review.md` to change how the command invokes the agent
+4. Share improvements with the team via GitLab
 
 ## Version History
+
+**1.2.0** - Agent-based architecture
+- Converted to specialized `vilt-reviewer` agent for enhanced expertise
+- Separate context window prevents cluttering main conversation
+- More detailed system prompts with comprehensive VILT patterns
+- Agent reusable across multiple ResRequest projects
+- Improved customization through agent configuration
 
 **1.1.0** - Enhanced review capabilities
 - Added debugging code detection (dd(), console.log(), etc.)

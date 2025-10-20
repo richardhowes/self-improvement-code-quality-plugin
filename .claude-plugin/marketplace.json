@@ -8,13 +8,13 @@
   "plugins": [
     {
       "name": "code-review",
-      "description": "VILT stack code reviewer that checks for best practices, Inertia usage, hardcoded user-facing strings, debugging code, and unnecessary comments",
-      "version": "1.1.0",
+      "description": "VILT stack code reviewer powered by specialized vilt-reviewer agent for branch-scoped reviews with VILT best practices enforcement",
+      "version": "1.2.0",
       "source": "./code-review",
       "author": {
         "name": "ResRequest Team"
       },
-      "tags": ["code-review", "vilt", "laravel", "vue", "inertia", "quality"]
+      "tags": ["code-review", "vilt", "laravel", "vue", "inertia", "quality", "agent"]
     }
   ]
 }
