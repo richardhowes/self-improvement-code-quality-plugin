@@ -30,11 +30,13 @@ Complete code quality solution powered by specialized agents:
 
 ### 1. Add the ResRequest Marketplace
 
-**Option A: From GitLab (Recommended for teams)**
+**Option A: From GitLab via SSH (Recommended for teams)**
 
 ```bash
-/plugin marketplace add https://gitlab.com/resrequest/resrequest-plugins
+/plugin marketplace add git@gitlab.com:resrequest/resrequest-plugins.git
 ```
+
+Note: Requires SSH key configured with GitLab. See [GitLab SSH Keys](https://docs.gitlab.com/ee/user/ssh.html) if you need to set this up.
 
 **Option B: Local development**
 
