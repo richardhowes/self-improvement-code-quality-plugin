@@ -1,20 +1,20 @@
 {
   "name": "resrequest",
-  "description": "ResRequest development tools and code review plugins for VILT stack projects",
+  "description": "ResRequest development tools and code quality plugins for VILT stack projects",
   "owner": {
     "name": "ResRequest",
     "url": "https://gitlab.com/resrequest/resrequest-plugins"
   },
   "plugins": [
     {
-      "name": "code-review",
+      "name": "code-quality",
       "description": "Complete code quality solution with /code-review (automated review) and /code-fix (automated fixes). Powered by dual agents for VILT stack excellence",
-      "version": "1.3.0",
-      "source": "./code-review",
+      "version": "2.0.0",
+      "source": "./code-quality",
       "author": {
         "name": "ResRequest Team"
       },
-      "tags": ["code-review", "vilt", "laravel", "vue", "inertia", "quality", "agent", "automation"]
+      "tags": ["code-review", "code-quality", "vilt", "laravel", "vue", "inertia", "quality", "agent", "automation"]
     }
   ]
 }

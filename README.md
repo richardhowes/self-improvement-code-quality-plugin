@@ -4,7 +4,7 @@ Claude Code plugins for ResRequest development, providing code quality tools and
 
 ## What's Included
 
-### Code Review Plugin
+### Code Quality Plugin
 
 Complete code quality solution powered by specialized agents:
 
@@ -51,10 +51,10 @@ If you've cloned the repository locally, add it from your local path:
 /plugin marketplace add /absolute/path/to/resrequest-plugins
 ```
 
-### 2. Install the Code Review Plugin
+### 2. Install the Code Quality Plugin
 
 ```bash
-/plugin install code-review@resrequest
+/plugin install code-quality@resrequest
 ```
 
 ### 3. Verify Installation
@@ -63,7 +63,7 @@ If you've cloned the repository locally, add it from your local path:
 /plugin list
 ```
 
-You should see `code-review` in the installed plugins list.
+You should see `code-quality` in the installed plugins list.
 
 ## Usage
 
@@ -222,14 +222,14 @@ Pass data as props from Laravel controller instead of client-side fetching
 The review behavior is defined in the specialized agent:
 
 ```
-code-review/
+code-quality/
 ├── agents/vilt-reviewer.md        # Agent with detailed review instructions
 └── commands/code-review.md        # Command that delegates to agent
 ```
 
 To customize:
-1. Edit `code-review/agents/vilt-reviewer.md` to adjust review criteria and agent behavior
-2. Edit `code-review/commands/code-review.md` to change how the command invokes the agent
+1. Edit `code-quality/agents/vilt-reviewer.md` to adjust review criteria and agent behavior
+2. Edit `code-quality/commands/code-review.md` to change how the command invokes the agent
 3. Changes take effect immediately (no reinstall needed)
 4. Commit and push changes to share with team
 
@@ -257,14 +257,14 @@ Edit `agents/vilt-reviewer.md` and add your criteria to the relevant section. Fo
 1. Make edits to plugin files
 2. Reinstall the plugin:
    ```bash
-   /plugin uninstall code-review
-   /plugin install code-review@resrequest
+   /plugin uninstall code-quality
+   /plugin install code-quality@resrequest
    ```
 3. Test with `/code-review`
 
 ### Publishing Updates
 
-1. Update version in `code-review/.claude-plugin/plugin.json`
+1. Update version in `code-quality/.claude-plugin/plugin.json`
 2. Update version in `.claude-plugin/marketplace.json`
 3. Commit and push to GitLab
 4. Team members will be notified of updates
@@ -275,7 +275,7 @@ Edit `agents/vilt-reviewer.md` and add your criteria to the relevant section. Fo
 resrequest-plugins/
 ├── .claude-plugin/
 │   └── marketplace.json           # Marketplace definition
-├── code-review/                   # Code quality plugin
+├── code-quality/                  # Code quality plugin
 │   ├── .claude-plugin/
 │   │   └── plugin.json           # Plugin metadata
 │   ├── agents/
@@ -300,9 +300,9 @@ To add a new plugin to this marketplace:
 {
   "plugins": [
     {
-      "name": "code-review",
-      "version": "1.0.0",
-      "source": { "type": "path", "path": "./code-review" }
+      "name": "code-quality",
+      "version": "2.0.0",
+      "source": { "type": "path", "path": "./code-quality" }
     },
     {
       "name": "deployment-helper",
@@ -349,6 +349,14 @@ For issues or suggestions:
 4. Share improvements with the team via GitLab
 
 ## Version History
+
+**2.0.0** - Renamed to code-quality (BREAKING CHANGE)
+- Plugin renamed from `code-review` to `code-quality` to better reflect complete solution
+- Now includes both review (/code-review) and fix (/code-fix) capabilities
+- **Migration**: Uninstall old plugin and install new one:
+  - `/plugin uninstall code-review`
+  - `/plugin install code-quality@resrequest`
+- All features from 1.3.0 retained, only the plugin name changed
 
 **1.3.0** - Automated code fixes
 - New `/code-fix` command powered by code-fixer agent

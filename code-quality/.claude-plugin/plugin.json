@@ -1,6 +1,6 @@
 {
-  "name": "code-review",
-  "version": "1.3.0",
+  "name": "code-quality",
+  "version": "2.0.0",
   "description": "Complete code quality solution for VILT stack with automated review and fixing. /code-review generates CODE_REVIEW.md with detailed findings. /code-fix applies fixes interactively with user permission. Powered by vilt-reviewer and code-fixer agents. Checks for VILT best practices, Inertia usage, translations, debugging code, unnecessary comments, and Laravel coding standards.",
   "author": {
     "name": "ResRequest Team"
