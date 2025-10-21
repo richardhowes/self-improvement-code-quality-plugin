@@ -8,13 +8,13 @@
   "plugins": [
     {
       "name": "code-quality",
-      "description": "Complete code quality solution with /code-review (automated review) and /code-fix (automated fixes). Powered by dual agents for VILT stack excellence",
-      "version": "2.0.0",
+      "description": "Complete code quality solution with /code-review (automated review with checklist) and /code-fix (automated fixes with progress tracking). /code-fix updates CODE_REVIEW.md and prompts for verification. Powered by dual agents for VILT stack excellence",
+      "version": "2.1.0",
       "source": "./code-quality",
       "author": {
         "name": "ResRequest Team"
       },
-      "tags": ["code-review", "code-quality", "vilt", "laravel", "vue", "inertia", "quality", "agent", "automation"]
+      "tags": ["code-review", "code-quality", "vilt", "laravel", "vue", "inertia", "quality", "agent", "automation", "progress-tracking"]
     },
     {
       "name": "documentation",

@@ -177,15 +177,32 @@ dd($user);
 
 ### Actions Required Before Merge
 
-1. ❌ Fix all [CRITICAL] issues
-2. ⚠️ Address [IMPORTANT] issues
-3. 💡 Consider [SUGGESTION] improvements
+List each specific issue that needs to be fixed, with file path and brief description:
+
+1. **[CRITICAL]** Remove debug logging in `app/Models/Comment.php` and `app/Services/CommentService.php`
+2. **[CRITICAL]** Add authorization check in `app/Http/Controllers/UserController.php:45`
+3. **[IMPORTANT]** Add translation keys for hardcoded strings in `resources/js/Pages/Dashboard.vue`
+4. **[IMPORTANT]** Remove unnecessary docblock comments from `app/Services/UserService.php`
+5. **[SUGGESTION]** Refactor duplicate logic in `app/Http/Controllers/ReportController.php`
+
+**Format requirements:**
+- One numbered item per issue
+- Include priority level: [CRITICAL], [IMPORTANT], or [SUGGESTION]
+- Include file path (and line number if specific)
+- Brief description of what needs to be done
+- Order by priority (all CRITICAL first, then IMPORTANT, then SUGGESTION)
 
 ### Next Steps
 
-- [ ] Address critical issues
-- [ ] Run tests after fixes
-- [ ] Re-run `/code-review` to verify
+- [ ] Address all [CRITICAL] issues
+- [ ] Address all [IMPORTANT] issues
+- [ ] Consider [SUGGESTION] improvements for future refactoring
+- [ ] Run PHP linter: `composer run lint`
+- [ ] Run TypeScript linter: `npm run lint`
+- [ ] Run all tests: `php artisan test`
+- [ ] Re-run `/code-review` to verify fixes
+
+**Note**: The `/code-fix` command will automatically update this checklist as fixes are applied.
 ```
 
 **Group findings by file** for easier navigation within the markdown file.

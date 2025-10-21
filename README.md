@@ -39,6 +39,8 @@ Complete code quality solution powered by specialized agents:
 - Applies fixes from CODE_REVIEW.md one at a time with user permission
 - Priority-based fixing: CRITICAL → IMPORTANT → SUGGESTION
 - Shows before/after for each fix
+- **Updates CODE_REVIEW.md with progress tracking** (strikes through completed items)
+- **Prompts to re-run /code-review** after fixes for verification
 - Never auto-commits changes
 - Generates FIXES_APPLIED.md summary
 
@@ -208,7 +210,21 @@ Apply this fix? [Yes/No/Skip all CRITICAL/Stop]
 ✅ Fixed!
 ```
 
-After fixing, you'll get a summary and a detailed FIXES_APPLIED.md file.
+**What happens after each fix:**
+- The fix is applied to your code
+- CODE_REVIEW.md is automatically updated with progress tracking:
+  - Fixed items are struck through with ✅
+  - "Next Steps" checklist is updated
+  - Timestamp added showing when fixes were applied
+- Progress is tracked in FIXES_APPLIED.md
+
+**After all fixes:**
+- You'll get a summary and detailed FIXES_APPLIED.md file
+- CODE_REVIEW.md becomes a living document showing what's done and what's left
+- You'll be prompted: "Would you like to re-run /code-review to verify fixes?"
+  - Choose "Yes" to immediately verify all fixes worked
+  - Choose "No" to run it manually later
+  - Choose "After tests" for helpful workflow reminders
 
 ### What the Review Checks
 
@@ -456,6 +472,16 @@ For issues or suggestions:
 - Powered by feature-documenter agent
 
 ### Code Quality Plugin
+
+**2.1.0** - Progress tracking and verification workflow
+- `/code-fix` now updates CODE_REVIEW.md with progress tracking
+- Fixed items are struck through with ✅ checkmarks
+- "Next Steps" checklist automatically updated as fixes applied
+- Timestamp added showing when fixes were last applied
+- Interactive prompt to re-run `/code-review` after fixes
+- Three verification options: "Yes" (run now), "No" (skip), "After tests" (workflow reminder)
+- CODE_REVIEW.md becomes a living document showing real-time progress
+- Enhanced "Actions Required Before Merge" checklist with specific file paths
 
 **2.0.0** - Renamed to code-quality (BREAKING CHANGE)
 - Plugin renamed from `code-review` to `code-quality` to better reflect complete solution
