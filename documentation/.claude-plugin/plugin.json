@@ -1,0 +1,8 @@
+{
+  "name": "documentation",
+  "version": "1.0.0",
+  "description": "Automated feature documentation generator for ResRequest VILT stack projects. /generate-feature-docs creates Technical Documentation and User Guide files for completed features. Analyzes git changes, routes, migrations, and policies. Uses UK English. Integrates with PM and support team workflows.",
+  "author": {
+    "name": "ResRequest Team"
+  }
+}

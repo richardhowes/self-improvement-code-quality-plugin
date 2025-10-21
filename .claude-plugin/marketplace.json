@@ -15,6 +15,16 @@
         "name": "ResRequest Team"
       },
       "tags": ["code-review", "code-quality", "vilt", "laravel", "vue", "inertia", "quality", "agent", "automation"]
+    },
+    {
+      "name": "documentation",
+      "description": "Automated feature documentation with /generate-feature-docs. Generates Technical Documentation for developers and User Guide for support team. Analyzes git changes to document routes, migrations, permissions, and limitations. Uses UK English",
+      "version": "1.0.0",
+      "source": "./documentation",
+      "author": {
+        "name": "ResRequest Team"
+      },
+      "tags": ["documentation", "feature-docs", "user-guide", "technical-docs", "vilt", "laravel", "agent", "automation", "pm-workflow"]
     }
   ]
 }

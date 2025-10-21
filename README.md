@@ -1,8 +1,24 @@
 # ResRequest Plugins
 
-Claude Code plugins for ResRequest development, providing code quality tools and automated reviews for VILT stack projects.
+Claude Code plugins for ResRequest development, providing code quality tools, automated reviews, and documentation generation for VILT stack projects.
 
 ## What's Included
+
+### Documentation Plugin
+
+Automated feature documentation generator for PM and support team workflows:
+
+**`/generate-feature-docs` - Generate Feature Documentation**
+- Powered by **feature-documenter agent** for comprehensive documentation
+- **Automatically generates two files:**
+  - `[branch-name]_Technical-Documentation.md` - For developers
+  - `[branch-name]_User-Guide.md` - For support team
+- **Analyzes git changes** to extract routes, migrations, models, policies
+- **Documents permissions** and authorization rules
+- **Includes limitations** and access restrictions
+- **Troubleshooting guide** with common errors and solutions
+- **Uses UK English** throughout (authorisation, behaviour, etc.)
+- **Perfect for PM workflow** - run before creating merge requests
 
 ### Code Quality Plugin
 
@@ -53,10 +69,21 @@ If you've cloned the repository locally, add it from your local path:
 /plugin marketplace add /absolute/path/to/resrequest-plugins
 ```
 
-### 2. Install the Code Quality Plugin
+### 2. Install Plugins
 
+**Install Documentation Plugin:**
+```bash
+/plugin install documentation@resrequest
+```
+
+**Install Code Quality Plugin:**
 ```bash
 /plugin install code-quality@resrequest
+```
+
+**Or install both:**
+```bash
+/plugin install documentation@resrequest code-quality@resrequest
 ```
 
 ### 3. Verify Installation
@@ -65,9 +92,55 @@ If you've cloned the repository locally, add it from your local path:
 /plugin list
 ```
 
-You should see `code-quality` in the installed plugins list.
+You should see `documentation` and `code-quality` in the installed plugins list.
 
 ## Usage
+
+### Generating Feature Documentation
+
+When your feature branch is complete, generate documentation for developers and support team:
+
+```bash
+/generate-feature-docs
+```
+
+This will:
+1. Extract current branch name (removes `feature/` prefix)
+2. Analyze all changes in the branch (committed + uncommitted)
+3. Generate `[branch-name]_Technical-Documentation.md` with:
+   - Routes, controllers, models, migrations
+   - Authorization rules and policies
+   - Database changes and configuration
+   - Testing considerations and deployment notes
+   - Known limitations
+4. Generate `[branch-name]_User-Guide.md` with:
+   - Plain language explanation of features
+   - Step-by-step usage instructions
+   - Permissions and access restrictions
+   - Troubleshooting common issues
+   - Error messages and meanings
+5. Use UK English throughout
+
+**When to use:**
+- Before creating a merge request
+- When feature is complete and ready for review
+- To document changes for PM and support team
+
+**Example output:**
+```
+✅ Feature documentation generated!
+
+📄 Files created:
+- user-management_Technical-Documentation.md (for developers)
+- user-management_User-Guide.md (for support team)
+
+📊 Summary:
+- Routes documented: 5
+- Controllers: 2
+- Models: 1
+- Migrations: 2
+- Vue pages/components: 3
+```
 
 ### Running a Code Review
 
@@ -277,6 +350,13 @@ Edit `agents/vilt-reviewer.md` and add your criteria to the relevant section. Fo
 resrequest-plugins/
 ├── .claude-plugin/
 │   └── marketplace.json           # Marketplace definition
+├── documentation/                 # Documentation plugin
+│   ├── .claude-plugin/
+│   │   └── plugin.json           # Plugin metadata
+│   ├── agents/
+│   │   └── feature-documenter.md # Feature documentation agent
+│   └── commands/
+│       └── generate-feature-docs.md # Documentation command
 ├── code-quality/                  # Code quality plugin
 │   ├── .claude-plugin/
 │   │   └── plugin.json           # Plugin metadata
@@ -286,6 +366,7 @@ resrequest-plugins/
 │   └── commands/
 │       ├── code-review.md        # Review command (delegates to vilt-reviewer)
 │       └── code-fix.md           # Fix command (delegates to code-fixer)
+├── PLUGIN_ROADMAP.md              # Future plugin recommendations
 └── README.md                      # This file
 ```
 
@@ -318,18 +399,28 @@ To add a new plugin to this marketplace:
 ## Tips
 
 **For Best Results**
+- Run `/generate-feature-docs` when feature is complete (before merge request)
 - Run `/code-review` before creating pull requests
 - Address Critical issues first, then Important ones
 - Use the review to learn VILT patterns
-- Customize the plugin as you discover team-specific patterns
+- Customize plugins as you discover team-specific patterns
+
+**Working with Generated Documentation**
+- Technical Documentation and User Guide files are created in project root
+- Review and add screenshots to User Guide before sharing
+- Attach both files to merge requests for team context
+- Share User Guide with support team for training
+- Archive docs: `mv *_Technical-Documentation.md docs/features/`
 
 **Working with CODE_REVIEW.md and FIXES_APPLIED.md**
 - CODE_REVIEW.md is created/overwritten each time you run `/code-review`
 - FIXES_APPLIED.md is created each time you run `/code-fix`
-- Add both to `.gitignore` to avoid committing review files:
+- Add to `.gitignore` to avoid committing review files:
   ```
   CODE_REVIEW.md
   FIXES_APPLIED.md
+  *_Technical-Documentation.md
+  *_User-Guide.md
   ```
 - Or commit them to track review history and fixes over time
 - Archive reviews: `mv CODE_REVIEW.md reviews/review-2025-01-15.md`
@@ -351,6 +442,20 @@ For issues or suggestions:
 4. Share improvements with the team via GitLab
 
 ## Version History
+
+### Documentation Plugin
+
+**1.0.0** - Initial release
+- `/generate-feature-docs` command for automated feature documentation
+- Generates Technical Documentation for developers
+- Generates User Guide for support team
+- Analyzes git changes: routes, controllers, models, migrations, policies
+- Documents permissions, authorization rules, and access restrictions
+- Includes limitations and troubleshooting sections
+- Uses UK English throughout
+- Powered by feature-documenter agent
+
+### Code Quality Plugin
 
 **2.0.0** - Renamed to code-quality (BREAKING CHANGE)
 - Plugin renamed from `code-review` to `code-quality` to better reflect complete solution
