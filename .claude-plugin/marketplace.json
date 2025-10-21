@@ -8,13 +8,13 @@
   "plugins": [
     {
       "name": "code-review",
-      "description": "VILT stack code reviewer powered by specialized vilt-reviewer agent. Generates CODE_REVIEW.md file with detailed findings for branch-scoped reviews",
-      "version": "1.2.1",
+      "description": "Complete code quality solution with /code-review (automated review) and /code-fix (automated fixes). Powered by dual agents for VILT stack excellence",
+      "version": "1.3.0",
       "source": "./code-review",
       "author": {
         "name": "ResRequest Team"
       },
-      "tags": ["code-review", "vilt", "laravel", "vue", "inertia", "quality", "agent"]
+      "tags": ["code-review", "vilt", "laravel", "vue", "inertia", "quality", "agent", "automation"]
     }
   ]
 }

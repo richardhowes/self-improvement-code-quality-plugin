@@ -6,13 +6,25 @@ Claude Code plugins for ResRequest development, providing code quality tools and
 
 ### Code Review Plugin
 
-Automated code reviewer powered by a specialized **vilt-reviewer agent** for VILT stack best practices:
+Complete code quality solution powered by specialized agents:
+
+**`/code-review` - Automated Review**
+- Powered by **vilt-reviewer agent** for VILT stack best practices
 - **Vue 3**: Composition API, component structure, TypeScript
 - **Inertia.js**: Proper usage patterns, form handling, avoiding axios
 - **Laravel**: RESTful routes, validation, Eloquent, security, coding standards
 - **Tailwind CSS**: Utility-first approach, responsive design
 - **Translation Detection**: Flags hardcoded user-facing strings
 - **Code Cleanliness**: Detects debugging code and unnecessary comments
+- Generates detailed CODE_REVIEW.md file
+
+**`/code-fix` - Automated Fixes**
+- Powered by **code-fixer agent** for safe, interactive code fixes
+- Applies fixes from CODE_REVIEW.md one at a time with user permission
+- Priority-based fixing: CRITICAL → IMPORTANT → SUGGESTION
+- Shows before/after for each fix
+- Never auto-commits changes
+- Generates FIXES_APPLIED.md summary
 
 ## Installation
 
@@ -76,6 +88,52 @@ This will:
 You can optionally specify a base branch: `/code-review main` or specific files: `/code-review main app/Http/Controllers/UserController.php`
 
 The review will be saved to `CODE_REVIEW.md` in your project root with a detailed report you can reference, share, or attach to merge requests.
+
+### Applying Fixes Automatically
+
+After running `/code-review`, use `/code-fix` to automatically apply the suggested fixes:
+
+```bash
+/code-fix
+```
+
+This will:
+1. Read the CODE_REVIEW.md file
+2. Fix issues one at a time in priority order ([CRITICAL] → [IMPORTANT] → [SUGGESTION])
+3. Show you each issue with current code and proposed fix
+4. Ask permission before applying each fix
+5. Track what was fixed and generate a FIXES_APPLIED.md summary
+6. **Never auto-commit** - you review changes in your editor first
+
+**Filter options:**
+```bash
+/code-fix --critical-only              # Only fix critical issues
+/code-fix --important-only             # Only fix important issues
+/code-fix app/Http/Controllers/        # Only fix issues in specific file/directory
+```
+
+**Example interaction:**
+```
+[Issue 1/12] [CRITICAL] app/Http/Controllers/UserController.php:45
+Issue Type: Security - Missing authorization check
+
+Current code:
+  public function destroy(User $user) {
+      $user->delete();
+  }
+
+Proposed fix:
+  public function destroy(User $user) {
+      $this->authorize('delete', $user);
+      $user->delete();
+  }
+
+Apply this fix? [Yes/No/Skip all CRITICAL/Stop]
+→ Yes
+✅ Fixed!
+```
+
+After fixing, you'll get a summary and a detailed FIXES_APPLIED.md file.
 
 ### What the Review Checks
 
@@ -217,13 +275,15 @@ Edit `agents/vilt-reviewer.md` and add your criteria to the relevant section. Fo
 resrequest-plugins/
 ├── .claude-plugin/
 │   └── marketplace.json           # Marketplace definition
-├── code-review/                   # First plugin
+├── code-review/                   # Code quality plugin
 │   ├── .claude-plugin/
 │   │   └── plugin.json           # Plugin metadata
 │   ├── agents/
-│   │   └── vilt-reviewer.md      # Specialized VILT review agent
+│   │   ├── vilt-reviewer.md      # Specialized VILT review agent
+│   │   └── code-fixer.md         # Automated code fixer agent
 │   └── commands/
-│       └── code-review.md        # Slash command that delegates to agent
+│       ├── code-review.md        # Review command (delegates to vilt-reviewer)
+│       └── code-fix.md           # Fix command (delegates to code-fixer)
 └── README.md                      # This file
 ```
 
@@ -261,12 +321,18 @@ To add a new plugin to this marketplace:
 - Use the review to learn VILT patterns
 - Customize the plugin as you discover team-specific patterns
 
-**Working with CODE_REVIEW.md**
-- The file is created/overwritten each time you run `/code-review`
-- Add `CODE_REVIEW.md` to `.gitignore` to avoid committing review files
-- Or commit it to track review history and share with your team
-- Archive previous reviews by renaming: `mv CODE_REVIEW.md reviews/review-2025-01-15.md`
-- Attach it to merge requests for reviewer context
+**Working with CODE_REVIEW.md and FIXES_APPLIED.md**
+- CODE_REVIEW.md is created/overwritten each time you run `/code-review`
+- FIXES_APPLIED.md is created each time you run `/code-fix`
+- Add both to `.gitignore` to avoid committing review files:
+  ```
+  CODE_REVIEW.md
+  FIXES_APPLIED.md
+  ```
+- Or commit them to track review history and fixes over time
+- Archive reviews: `mv CODE_REVIEW.md reviews/review-2025-01-15.md`
+- Attach CODE_REVIEW.md to merge requests for reviewer context
+- Use FIXES_APPLIED.md to document what was auto-fixed vs manually fixed
 
 **Common Customizations**
 - Add project-specific translation patterns
@@ -283,6 +349,15 @@ For issues or suggestions:
 4. Share improvements with the team via GitLab
 
 ## Version History
+
+**1.3.0** - Automated code fixes
+- New `/code-fix` command powered by code-fixer agent
+- Automatically applies fixes from CODE_REVIEW.md
+- Interactive: asks permission for each fix
+- Priority-based: fixes CRITICAL → IMPORTANT → SUGGESTION
+- Safe: never auto-commits changes
+- Generates FIXES_APPLIED.md summary
+- Filter options: --critical-only, --important-only, by file path
 
 **1.2.1** - Markdown file output
 - Reviews are now saved to `CODE_REVIEW.md` in project root
