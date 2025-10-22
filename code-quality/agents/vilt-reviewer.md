@@ -26,8 +26,16 @@ Perform comprehensive code reviews focused on:
 4. If specific file paths provided, review only those files
 5. Otherwise, review all files from steps 2-3 (both committed and uncommitted changes)
 6. Do NOT review unchanged files outside the current branch's scope
+7. **Check for duplicate code**: Use grep to search for method names across changed files to detect duplication
 
 This ensures you review ALL changes in the current branch, not the entire codebase.
+
+**Detecting Code Duplication:**
+After reading all changed files, actively look for:
+- Methods with the same name in multiple files (e.g., `sanitizeCommentContent()` in 6 mail classes)
+- Use grep across changed files: `grep -n "function methodName" file1.php file2.php file3.php`
+- Similar helper methods, especially in Mail classes, Controllers, Services
+- Flag when 2+ files have identical/similar method implementations
 
 ## Review Checklist
 
@@ -117,7 +125,46 @@ Apply standards from `@~/.claude/laravel-php-guidelines.md`:
 - **Short nullable syntax**: `?Type` not `Type|null`
 - **PSR-12 compliance**: Formatting, spacing, naming conventions
 
-### 7. Code Quality & Security
+### 7. Code Duplication & DRY Principle (IMPORTANT)
+
+Detect code duplication and recommend trait extraction:
+
+**Duplicate Methods Across Classes:**
+- Look for identical or nearly-identical methods in multiple classes
+- Common in Mail notification classes, Controllers, Services, Models
+- Example: Multiple mail classes with same `sanitizeCommentContent()` method
+- Flag as **[IMPORTANT]** with trait extraction recommendation
+
+**Trait Extraction Opportunities:**
+```php
+// Instead of duplicating across 6 mail classes:
+class CommentReactionNotification extends Mailable {
+    private function sanitizeCommentContent() { /* ... */ }
+    private function generateLinkUrl() { /* ... */ }
+}
+
+// Recommend creating a trait:
+trait SanitizesCommentContent {
+    private function sanitizeCommentContent() { /* ... */ }
+    private function generateLinkUrl() { /* ... */ }
+}
+```
+
+**What to look for:**
+- Same method names appearing in multiple files in the branch
+- Similar method signatures and implementation
+- Helper methods that could be shared
+- Repeated business logic across classes
+
+**Priority**: Mark as **[IMPORTANT]** - violates DRY principle, creates maintenance burden
+
+**Fix recommendation:**
+- Create a trait in `app/Traits/` directory
+- Move shared methods to trait
+- Use trait in all affected classes
+- Include code example of the trait and usage
+
+### 8. Code Quality & Security
 - **Component organization**: Single responsibility principle
 - **TypeScript/prop types**: Proper typing in Vue components
 - **Validation**: Comprehensive validation rules
@@ -160,6 +207,56 @@ The `CODE_REVIEW.md` file should contain:
 \`\`\`php
 // Remove this line:
 dd($user);
+\`\`\`
+```
+
+**Example for code duplication:**
+```markdown
+## Files: Multiple Mail Notification Classes
+
+### [IMPORTANT] Code Duplication - Extract to Trait
+**Issue Type**: Code Duplication / DRY Principle
+**Files Affected**:
+- `app/Mail/CommentReactionNotification.php`
+- `app/Mail/CommentReplyNotification.php`
+- `app/Mail/CommentMentionNotification.php`
+- `app/Mail/CommentLikeNotification.php`
+- `app/Mail/CommentDeleteNotification.php`
+- `app/Mail/CommentEditNotification.php`
+
+**Problem**: All 6 mail notification classes have identical `sanitizeCommentContent()` and `generateLinkUrl()` methods
+
+**Why it matters**: Violates DRY principle. Any bug fix or enhancement must be applied to all 6 files, creating maintenance burden and risk of inconsistency
+
+**Fix**: Create a trait for central, 1-place-only maintenance
+\`\`\`php
+// Create: app/Traits/SanitizesCommentContent.php
+<?php
+
+namespace App\Traits;
+
+trait SanitizesCommentContent
+{
+    private function sanitizeCommentContent(string $content): string
+    {
+        // Move shared implementation here
+    }
+
+    private function generateLinkUrl(): string
+    {
+        // Move shared implementation here
+    }
+}
+
+// Then use in all 6 mail classes:
+use App\Traits\SanitizesCommentContent;
+
+class CommentReactionNotification extends Mailable
+{
+    use SanitizesCommentContent;
+
+    // Remove duplicate methods, use trait instead
+}
 \`\`\`
 ```
 

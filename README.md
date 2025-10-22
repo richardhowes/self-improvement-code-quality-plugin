@@ -32,6 +32,7 @@ Complete code quality solution powered by specialized agents:
 - **Tailwind CSS**: Utility-first approach, responsive design
 - **Translation Detection**: Flags hardcoded user-facing strings
 - **Code Cleanliness**: Detects debugging code and unnecessary comments
+- **Code Duplication**: Detects duplicate methods and recommends trait extraction
 - Generates detailed CODE_REVIEW.md file
 
 **`/code-fix` - Automated Fixes**
@@ -248,6 +249,8 @@ Apply this fix? [Yes/No/Skip all CRITICAL/Stop]
 - Performance issues (N+1 queries)
 - Debugging code detection (dd(), dump(), console.log())
 - Unnecessary comments (prefers self-documenting code)
+- **Code duplication detection** (duplicate methods across files)
+- **Trait extraction recommendations** (DRY principle violations)
 - Laravel coding standards compliance
 
 ### Example Output
@@ -472,6 +475,17 @@ For issues or suggestions:
 - Powered by feature-documenter agent
 
 ### Code Quality Plugin
+
+**2.2.0** - Code duplication detection and trait extraction recommendations
+- Detects duplicate methods across multiple files
+- Recommends trait extraction for DRY principle violations
+- Actively searches for identical methods in Mail classes, Controllers, Services, Models
+- Provides complete trait implementation example in CODE_REVIEW.md
+- Flags when 2+ files have identical/similar method implementations
+- Priority: [IMPORTANT] - prevents maintenance burden and inconsistency
+- Example: Detects 6 mail classes with identical `sanitizeCommentContent()` method
+- Recommends creating trait in `app/Traits/` directory
+- Addresses real code review findings from team
 
 **2.1.0** - Progress tracking and verification workflow
 - `/code-fix` now updates CODE_REVIEW.md with progress tracking
