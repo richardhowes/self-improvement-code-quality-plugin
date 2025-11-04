@@ -34,7 +34,7 @@ Apply code fixes systematically and safely:
 - Problem description
 - Proposed fix (code block if provided)
 
-### 2. Check for Filters
+### 2. Check for Filters and Auto-Approve Flags
 
 Check if user specified any filters in the command arguments:
 - `--critical-only`: Only fix [CRITICAL] issues
@@ -42,7 +42,14 @@ Check if user specified any filters in the command arguments:
 - `--suggestions-only`: Only fix [SUGGESTION] issues
 - File path argument: Only fix issues in that specific file
 
+Check for auto-approve flags:
+- `--yes-critical`: Automatically approve all [CRITICAL] fixes without prompting
+- `--yes-important`: Automatically approve all [IMPORTANT] fixes without prompting
+- `--yes-suggestions`: Automatically approve all [SUGGESTION] fixes without prompting
+- `--yes-all`: Automatically approve ALL fixes without prompting
+
 If filters specified, only process matching issues.
+If auto-approve flags are set, skip permission prompts for those priorities.
 
 ### 3. Group and Sort Issues
 
@@ -61,13 +68,19 @@ Before starting, show user what will be fixed:
 📄 Found CODE_REVIEW.md with issues to fix
 
 Issues by priority:
-- [CRITICAL]: X issues
-- [IMPORTANT]: Y issues
-- [SUGGESTION]: Z issues
+- [CRITICAL]: X issues (auto-approve: YES/NO)
+- [IMPORTANT]: Y issues (auto-approve: YES/NO)
+- [SUGGESTION]: Z issues (auto-approve: YES/NO)
 
 Total: N issues to address
 
 Starting with [CRITICAL] issues...
+```
+
+If any auto-approve flags are set, show which priorities will be auto-approved:
+```
+⚡ Auto-approve enabled for: [CRITICAL] issues
+   All CRITICAL fixes will be applied automatically without prompting.
 ```
 
 ### 5. Fix Issues One at a Time
@@ -103,7 +116,15 @@ Proposed fix:
   Remove line 45: dd($user);
 ```
 
-**Step D: Ask user permission**
+**Step D: Ask user permission (unless auto-approved)**
+
+**If auto-approve flag is set for this priority level:**
+- Skip asking permission
+- Automatically apply the fix
+- Show: `⚡ Auto-applying fix...`
+- Continue to Step E
+
+**Otherwise, ask the user for permission:**
 
 IMPORTANT: You MUST ask the user for permission before applying each fix. Present the question clearly:
 
@@ -113,17 +134,26 @@ Apply this fix?
 
 **Options to present:**
 - **Yes** - Apply this fix and continue
+- **Yes to all [PRIORITY]** - Apply this fix and all remaining issues of this priority level without further prompts
 - **No** - Skip this fix and continue to next
-- **Skip all [PRIORITY]** - Skip all remaining issues of this priority level
+- **Skip all [PRIORITY]** - Skip this fix and all remaining issues of this priority level
 - **Stop** - Stop fixing and generate summary
 
 **Step E: Apply fix if approved**
 
-If user says "Yes":
+If user says "Yes" OR auto-approve is enabled:
 - Use the Edit tool to apply the fix
 - Verify the change was applied
 - Mark as "Fixed" in tracking
 - Show confirmation: `✅ Fixed!`
+
+If user says "Yes to all [PRIORITY]":
+- Apply current fix
+- Set auto-approve flag for this priority level for remaining issues
+- Show: `⚡ Auto-approve enabled for remaining [PRIORITY] issues`
+- Mark as "Fixed" in tracking
+- Show confirmation: `✅ Fixed!`
+- Continue to next issue (which will be auto-approved)
 
 If user says "No":
 - Mark as "Skipped" in tracking
@@ -384,6 +414,70 @@ Proposed fix:
 Apply this fix?
 → User chooses: No
 ⏭️  Skipped
+```
+
+### Example 4: Auto-Approve with Flag
+```
+$ /code-fix --yes-critical
+
+📄 Found CODE_REVIEW.md with issues to fix
+
+Issues by priority:
+- [CRITICAL]: 3 issues (auto-approve: YES)
+- [IMPORTANT]: 5 issues (auto-approve: NO)
+- [SUGGESTION]: 2 issues (auto-approve: NO)
+
+Total: 10 issues to address
+
+⚡ Auto-approve enabled for: [CRITICAL] issues
+   All CRITICAL fixes will be applied automatically without prompting.
+
+Starting with [CRITICAL] issues...
+
+[Issue 1/10] [CRITICAL] app/Services/UserService.php:34
+Issue Type: Debug Code
+Problem: dd() statement should be removed
+
+Current code (lines 32-36):
+  32  public function createUser(array $data)
+  33  {
+  34      dd($data);  ← Line 34
+  35      return User::create($data);
+  36  }
+
+Proposed fix: Remove line 34: dd($data);
+
+⚡ Auto-applying fix...
+✅ Fixed! Removed dd($data) from line 34
+
+[continuing with remaining CRITICAL issues automatically...]
+```
+
+### Example 5: Interactive "Yes to all [PRIORITY]"
+```
+[Issue 4/10] [IMPORTANT] app/Http/Controllers/PostController.php:23
+Issue Type: Translation
+Problem: Hard-coded text should use translation
+
+Current code (lines 21-25):
+  21  public function create()
+  22  {
+  23      return Inertia::render('Posts/Create', [
+  24          'title' => 'Create New Post',
+  25      ]);
+
+Proposed fix:
+  'title' => __('posts.create_title'),
+
+Apply this fix?
+→ User chooses: Yes to all [IMPORTANT]
+⚡ Auto-approve enabled for remaining [IMPORTANT] issues
+✅ Fixed!
+
+[Issue 5/10] [IMPORTANT] app/Http/Controllers/PostController.php:45
+⚡ Auto-applying fix...
+✅ Fixed!
+[continues automatically for remaining IMPORTANT issues...]
 ```
 
 ## Tone and Style
