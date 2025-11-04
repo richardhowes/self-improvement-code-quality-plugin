@@ -1,7 +1,7 @@
 {
   "name": "code-quality",
-  "version": "2.3.0",
-  "description": "Complete code quality solution for VILT stack with automated review and fixing. /code-review generates CODE_REVIEW.md with detailed findings, detects code duplication, and recommends trait extraction. /code-fix applies fixes interactively with optional auto-approve flags (--yes-critical, --yes-important, --yes-suggestions, --yes-all), updates CODE_REVIEW.md progress tracking, and prompts to re-run verification. Powered by vilt-reviewer and code-fixer agents. Checks for VILT best practices, Inertia usage, translations, debugging code, unnecessary comments, code duplication (DRY principle), and Laravel coding standards.",
+  "version": "2.4.0",
+  "description": "Complete code quality solution for VILT stack with automated review and fixing. /code-review generates CODE_REVIEW.md with detailed findings, detects code duplication, and recommends trait extraction. Use --fix flag for seamless review-to-fix workflow. /code-fix applies fixes interactively with optional auto-approve flags (--yes-critical, --yes-important, --yes-suggestions, --yes-all), updates CODE_REVIEW.md progress tracking, and prompts to re-run verification. Powered by vilt-reviewer and code-fixer agents. Checks for VILT best practices, Inertia usage, translations, debugging code, unnecessary comments, code duplication (DRY principle), and Laravel coding standards.",
   "author": {
     "name": "ResRequest Team"
   }
