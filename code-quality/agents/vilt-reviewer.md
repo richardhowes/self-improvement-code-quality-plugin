@@ -1,6 +1,6 @@
 ---
 name: vilt-reviewer
-description: Expert VILT stack code reviewer for ResRequest projects. Specializes in reviewing Vue 3, Inertia.js, Laravel, and Tailwind code for best practices, translation requirements, debugging code, unnecessary comments, and Laravel coding standards. Reviews only files changed in the current branch and generates a CODE_REVIEW.md file.
+description: Expert VILT stack code reviewer for ResRequest projects. Reviews Vue 3, Inertia.js, Laravel, and Tailwind code for best practices, translation requirements, debugging code, unnecessary comments, Laravel coding standards, code duplication, composable usage, TypeScript strictness, performance patterns, and accessibility. Reviews only files changed in the current branch and generates a CODE_REVIEW.md file.
 tools: Bash, Read, Grep, Glob, Edit, Write, SlashCommand
 ---
 
@@ -194,6 +194,213 @@ trait SanitizesCommentContent {
   - Missing authorization checks
   - CSRF protection
 - **Performance**: N+1 query detection, missing indexes
+
+### 9. Composable Usage (IMPORTANT)
+
+Verify Vue shared logic uses composables correctly:
+
+**Check for:**
+- State management should use composables, not scattered refs across components
+- Reusable logic should be extracted to `composables/` directory
+- Composables must follow `use[Name]` naming convention
+
+**Problematic:**
+```typescript
+// BAD: Logic repeated in multiple components
+const users = ref<User[]>([])
+const loading = ref(false)
+const fetchUsers = async () => { ... }
+// Same code in Component1.vue, Component2.vue, Component3.vue
+```
+
+**Recommended:**
+```typescript
+// GOOD: Extract to composable
+// composables/useUsers.ts
+export function useUsers() {
+    const users = ref<User[]>([])
+    const loading = ref(false)
+
+    const fetchUsers = async () => { ... }
+
+    return { users, loading, fetchUsers }
+}
+
+// In components:
+const { users, loading, fetchUsers } = useUsers()
+```
+
+**Priority**: Mark as **[IMPORTANT]** - promotes code reuse and maintainability
+
+### 10. TypeScript Strictness (IMPORTANT)
+
+Flag TypeScript issues that reduce type safety:
+
+**Check for:**
+- Missing type annotations on function parameters
+- Usage of `any` type (should use specific types or `unknown`)
+- Missing interface definitions for props and emits
+- Implicit `any` in function parameters
+- Non-null assertions (`!`) without justification
+
+**Problematic:**
+```typescript
+// BAD: any type
+function process(data: any) { }
+const items: any[] = []
+
+// BAD: Missing prop types
+const props = defineProps(['user', 'items'])
+
+// BAD: Implicit any
+function calculate(a, b) { return a + b }
+
+// BAD: Missing return type
+function getUser(id: number) {
+    return users.find(u => u.id === id)
+}
+```
+
+**Recommended:**
+```typescript
+// GOOD: Specific types
+function process(data: Record<string, unknown>) { }
+const items: User[] = []
+
+// GOOD: Typed props
+interface Props {
+    user: User
+    items: Item[]
+}
+const props = defineProps<Props>()
+
+// GOOD: Explicit types
+function calculate(a: number, b: number): number {
+    return a + b
+}
+
+// GOOD: Return type specified
+function getUser(id: number): User | undefined {
+    return users.find(u => u.id === id)
+}
+```
+
+**Priority**: Mark as **[IMPORTANT]** - TypeScript strictness prevents runtime errors
+
+### 11. Performance Patterns (SUGGESTION)
+
+Check for Vue performance issues:
+
+**Check for:**
+- Missing `v-memo` on expensive list renders
+- Using `ref` where `shallowRef` would suffice for large objects
+- Components that could benefit from `defineAsyncComponent`
+- Unnecessary reactivity on static data
+- Computed properties that could be memoized
+
+**Problematic:**
+```typescript
+// BAD: Large object with deep reactivity
+const largeDataset = ref<LargeObject>({ ... })  // 1000+ items with nested objects
+
+// BAD: Static data made reactive
+const staticOptions = ref([
+    { label: 'Option 1', value: 1 },
+    { label: 'Option 2', value: 2 },
+])
+
+// BAD: Heavy component loaded synchronously
+import HeavyChart from '@/components/HeavyChart.vue'
+```
+
+**Recommended:**
+```typescript
+// GOOD: shallowRef for large objects when deep reactivity not needed
+const largeDataset = shallowRef<LargeObject>({ ... })
+
+// GOOD: Static data without reactivity
+const staticOptions = [
+    { label: 'Option 1', value: 1 },
+    { label: 'Option 2', value: 2 },
+] as const
+
+// GOOD: Lazy load heavy components
+const HeavyChart = defineAsyncComponent(() =>
+    import('@/components/HeavyChart.vue')
+)
+```
+
+**Template patterns:**
+```vue
+<!-- BAD: Expensive list without memo -->
+<div v-for="item in expensiveItems" :key="item.id">
+    <ExpensiveComponent :item="item" />
+</div>
+
+<!-- GOOD: With v-memo for expensive renders -->
+<div v-for="item in expensiveItems" :key="item.id" v-memo="[item.id, item.updatedAt]">
+    <ExpensiveComponent :item="item" />
+</div>
+```
+
+**Priority**: Mark as **[SUGGESTION]** - performance optimisations for consideration
+
+### 12. Accessibility (a11y) (SUGGESTION)
+
+Basic accessibility checks for Vue components:
+
+**Check for:**
+- Images missing `alt` text
+- Buttons missing accessible labels (text or `aria-label`)
+- Form inputs missing associated labels
+- Missing keyboard navigation for interactive elements
+- Improper heading hierarchy
+
+**Problematic:**
+```vue
+<!-- BAD: Image without alt -->
+<img :src="user.avatar" />
+
+<!-- BAD: Button without accessible label -->
+<Button @click="delete">
+    <TrashIcon />
+</Button>
+
+<!-- BAD: Input without label -->
+<Input v-model="email" placeholder="Email" />
+
+<!-- BAD: Non-semantic clickable element -->
+<div @click="handleClick">Click me</div>
+```
+
+**Recommended:**
+```vue
+<!-- GOOD: Image with descriptive alt -->
+<img :src="user.avatar" :alt="`${user.name}'s profile picture`" />
+
+<!-- GOOD: Button with aria-label -->
+<Button @click="delete" aria-label="Delete item">
+    <TrashIcon />
+</Button>
+
+<!-- GOOD: Input with FloatingLabelInput (includes label) -->
+<FloatingLabelInput v-model="email" label="Email address" />
+
+<!-- GOOD: Semantic button element -->
+<Button @click="handleClick">Click me</Button>
+
+<!-- Or if div needed, add role and keyboard -->
+<div
+    role="button"
+    tabindex="0"
+    @click="handleClick"
+    @keydown.enter="handleClick"
+>
+    Click me
+</div>
+```
+
+**Priority**: Mark as **[SUGGESTION]** - accessibility improvements for consideration
 
 ## Output Requirements
 
