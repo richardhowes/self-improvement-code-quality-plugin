@@ -8,13 +8,13 @@
   "plugins": [
     {
       "name": "code-quality",
-      "description": "Complete code quality solution with /code-review (automated review with checklist and duplication detection) and /code-fix (automated fixes with progress tracking). Detects duplicate methods and recommends trait extraction for DRY principle. /code-fix updates CODE_REVIEW.md and prompts for verification. Powered by dual agents for VILT stack excellence",
-      "version": "2.2.0",
+      "description": "Complete code quality solution with 7 commands and 4 skills. /code-review (automated review with 12 check categories), /code-fix (automated fixes with progress tracking), /security-audit (XSS, SQL injection, authorization), /optimize-queries (N+1 detection, eager loading), /validate-migrations (safety, rollback, MariaDB compatibility), /generate-tests (PHPUnit and Vitest), /reflect (self-improving skills that learn from corrections). Includes skills for VILT standards, Inertia patterns, component hierarchy, and reflection. Powered by 7 specialized agents for VILT stack excellence",
+      "version": "3.1.0",
       "source": "./code-quality",
       "author": {
         "name": "ResRequest Team"
       },
-      "tags": ["code-review", "code-quality", "vilt", "laravel", "vue", "inertia", "quality", "agent", "automation", "progress-tracking", "dry-principle", "trait-extraction"]
+      "tags": ["code-review", "code-quality", "vilt", "laravel", "vue", "inertia", "quality", "agent", "automation", "security", "performance", "testing", "migrations", "n+1", "accessibility", "typescript", "skills", "reflection", "self-improving"]
     },
     {
       "name": "documentation",

@@ -1,36 +1,44 @@
 # Code Quality Plugin
 
-Complete code quality solution for VILT stack applications (Vue 3, Inertia.js, Laravel, Tailwind CSS) with automated review and interactive fixing.
+Complete code quality solution for VILT stack applications (Vue 3, Inertia.js, Laravel, Tailwind CSS) with automated review, security scanning, query optimization, migration validation, and test generation.
 
 ## Features
 
-- **Automated Code Review**: Comprehensive VILT stack code analysis with `/code-review`
-- **Interactive Code Fixing**: Apply fixes from review with `/code-fix`
-- **Code Duplication Detection**: Identifies duplicate methods and suggests trait extraction
-- **Progress Tracking**: Updates CODE_REVIEW.md as fixes are applied
-- **Auto-Approve Options**: Batch fix issues by priority level
-- **Translation Requirements**: Flags hardcoded strings needing translation
-- **Debug Code Detection**: Catches dd(), dump(), console.log(), etc.
-- **Laravel Standards**: Enforces Laravel and PHP best practices
-- **Inertia Best Practices**: Ensures proper Inertia usage (no axios)
+### Commands (7)
+- **`/code-review`** - Comprehensive VILT stack code analysis with 12 check categories
+- **`/code-fix`** - Interactive fix application with smart patterns
+- **`/security-audit`** - Security vulnerability scanning (XSS, SQL injection, authorization)
+- **`/optimize-queries`** - N+1 query detection and eager loading analysis
+- **`/validate-migrations`** - Migration safety and MariaDB compatibility checks
+- **`/generate-tests`** - Automated PHPUnit and Vitest test generation
+- **`/reflect`** - Learn from session corrections and update project skills
+
+### Skills (4)
+- **VILT Coding Standards** - Auto-enforces patterns when writing code
+- **Inertia Patterns** - Prevents axios usage, enforces useForm/router
+- **Component Hierarchy** - Guides ShadCN-Vue vs custom component selection
+- **Reflection** - Meta-skill for self-improving project-specific learning
+
+### Key Capabilities
+- Code duplication detection with trait extraction
+- Progress tracking in CODE_REVIEW.md
+- Auto-approve options for batch fixing
+- Translation requirement detection
+- Debug code detection (dd, dump, console.log)
+- Laravel/PHP standards enforcement
+- TypeScript strictness checks
+- Accessibility (a11y) checks
+- Smart fix patterns (auto-generate translation keys, trait extraction helper)
+- **Self-improving skills** - Learn from corrections and update project rules
 
 ## Installation
-
-Add this plugin to your Claude Code configuration:
 
 ```bash
 cd ~/.claude/plugins
 git clone git@github.com:resrequest/resrequest-plugins.git
 ```
 
-Or add to your project-specific `.claude/plugins/` directory:
-
-```bash
-cd your-project/.claude/plugins
-git clone git@github.com:resrequest/resrequest-plugins.git
-```
-
-The plugin will be automatically loaded when you start Claude Code.
+Or add to your project-specific `.claude/plugins/` directory.
 
 ## Commands
 
@@ -38,351 +46,327 @@ The plugin will be automatically loaded when you start Claude Code.
 
 Review all code changes in the current branch.
 
-**Basic usage:**
 ```bash
+# Basic review
 /code-review
-```
 
-**With options:**
-```bash
 # Review against specific base branch
 /code-review develop
 
 # Review and automatically start fixing
 /code-review --fix
 
-# Review against specific branch and auto-fix
-/code-review --fix develop
-
-# Review specific files only
+# Review specific files
 /code-review main app/Http/Controllers/UserController.php
-
-# Review specific file and auto-fix
-/code-review --fix main app/Http/Controllers/UserController.php
-
-# Review multiple files
-/code-review main app/Models/User.php app/Services/UserService.php
 ```
 
-**What it checks:**
-- VILT best practices (Vue 3, Inertia.js, Laravel, Tailwind)
-- Improper Inertia usage (axios imports, HTTP clients)
-- Hardcoded strings needing translation
-- Debugging code (dd, dump, console.log)
-- Unnecessary comments
-- Code duplication and DRY violations
-- Laravel coding standards
-- Security vulnerabilities
-- Performance issues
+**What it checks (12 categories):**
+1. VILT best practices
+2. Inertia usage (no axios)
+3. Translation requirements
+4. Self-documenting code
+5. Debugging code
+6. Laravel coding standards
+7. Code duplication (DRY)
+8. Code quality & security
+9. Composable usage
+10. TypeScript strictness
+11. Performance patterns
+12. Accessibility (a11y)
 
-**Output:** Creates `CODE_REVIEW.md` with detailed findings grouped by file and priority.
-
-**Pro tip:** Use `--fix` flag to automatically launch `/code-fix` after the review completes, creating a seamless review-to-fix workflow.
+**Output:** `CODE_REVIEW.md`
 
 ### `/code-fix`
 
 Apply fixes from CODE_REVIEW.md interactively.
 
-**Basic usage:**
 ```bash
+# Basic fix
 /code-fix
-```
 
-**Filter by priority:**
-```bash
-# Fix only critical issues
+# Filter by priority
 /code-fix --critical-only
-
-# Fix only important issues
 /code-fix --important-only
 
-# Fix only suggestions
-/code-fix --suggestions-only
-```
-
-**Auto-approve options:**
-```bash
-# Auto-approve all critical fixes (no prompts)
+# Auto-approve by priority
 /code-fix --yes-critical
-
-# Auto-approve all important fixes
 /code-fix --yes-important
-
-# Auto-approve all suggestion fixes
-/code-fix --yes-suggestions
-
-# Auto-approve ALL fixes (use with caution!)
 /code-fix --yes-all
-```
 
-**Combined usage:**
-```bash
-# Fix only critical issues and auto-approve them
-/code-fix --critical-only --yes-critical
-
-# Fix critical and important, auto-approve both
-/code-fix --yes-critical --yes-important
-
-# Fix specific file only
+# Fix specific file
 /code-fix app/Http/Controllers/UserController.php
 ```
 
-**Interactive options:**
-During fixing, you can choose:
-- **Yes** - Apply this fix
-- **Yes to all [PRIORITY]** - Apply this and all remaining fixes of same priority
-- **No** - Skip this fix
-- **Skip all [PRIORITY]** - Skip all remaining fixes of same priority
-- **Stop** - Stop fixing and generate summary
+**Smart Fix Patterns:**
+- Auto-generates translation keys with lang file suggestions
+- Complete trait extraction for code duplication
+- Multi-step handling for complex refactoring
 
-**Output:** Updates CODE_REVIEW.md with progress and creates `FIXES_APPLIED.md` summary.
+**Output:** Updates `CODE_REVIEW.md`, creates `FIXES_APPLIED.md`
+
+### `/security-audit`
+
+Scan for security vulnerabilities.
+
+```bash
+# Audit all changed files
+/security-audit
+
+# Audit against specific branch
+/security-audit develop
+
+# Audit specific paths
+/security-audit main app/Http/Controllers/
+```
+
+**What it detects:**
+- SQL injection (raw queries, unparameterised input)
+- XSS in Vue (v-html with user input)
+- Mass assignment ($request->all())
+- Missing authorization checks
+- Exposed secrets (API keys, passwords)
+- CSRF vulnerabilities
+- Authentication bypass
+- IDOR vulnerabilities
+- Insecure file uploads
+- Sensitive data in logs
+
+**Output:** `SECURITY_AUDIT.md` with severity levels and CWE references
+
+### `/optimize-queries`
+
+Analyse database query performance.
+
+```bash
+# Analyse all changed files
+/optimize-queries
+
+# Analyse specific branch
+/optimize-queries develop
+```
+
+**What it detects:**
+- N+1 queries (loops accessing relationships)
+- Missing eager loading in controllers
+- Resource files accessing unloaded relationships
+- Inefficient query patterns (query in loop, multiple queries for same data)
+- Missing database indexes
+
+**Output:** `QUERY_ANALYSIS.md` with fix recommendations
+
+### `/validate-migrations`
+
+Validate migration safety and compatibility.
+
+```bash
+# Validate all changed migrations
+/validate-migrations
+
+# Validate specific branch
+/validate-migrations develop
+```
+
+**What it checks:**
+- Rollback capability (down() method)
+- Data safety (destructive operations)
+- MariaDB 10.0 compatibility (JSON columns, virtual columns)
+- Index validation (foreign keys, frequently queried columns)
+- Foreign key issues (cascade behaviour)
+- Migration order dependencies
+
+**Output:** `MIGRATION_REVIEW.md` with safety assessment
+
+### `/generate-tests`
+
+Generate tests for changed files.
+
+```bash
+# Generate tests for all changed files
+/generate-tests
+
+# Generate tests for specific branch
+/generate-tests develop
+
+# Generate tests for specific file
+/generate-tests main app/Http/Controllers/BookingController.php
+```
+
+**What it generates:**
+- PHPUnit Feature tests for controllers (with Inertia assertions)
+- PHPUnit Unit tests for services and models
+- Vitest tests for Vue components (with @vue/test-utils)
+
+**Output:** Test files in `tests/Feature/`, `tests/Unit/`, `resources/js/**/__tests__/`
+
+### `/reflect`
+
+Learn from the current session and update project skills.
+
+```bash
+# Reflect on current session
+/reflect
+
+# Focus on specific skill file
+/reflect vilt-patterns
+```
+
+**What it does:**
+1. Analyses the conversation for user corrections and preferences
+2. Extracts atomic rules in "Do X / Never Y" format
+3. Creates/updates skill files in the target project's `.claude/skills/` directory
+4. Commits changes separately from code
+
+**Trigger phrases:**
+- "reflect"
+- "don't do this again"
+- "remember this for next time"
+- "update your skills"
+
+**Output:** Updates `.claude/skills/*.md` files in target project
+
+**Example session:**
+```
+User: Help me create a booking service
+Claude: [Creates service without eager loading]
+User: No, you need to eager load the property relationship
+Claude: [Fixes it]
+...
+User: reflect
+
+🔍 Analysing session for learnings...
+
+Found 1 correction pattern:
+- Missing eager loading in service methods
+
+📝 Proposed skill update:
+File: .claude/skills/vilt-patterns.md
+- [2025-01-09] Always eager load relationships in service methods that return collections
+
+Apply this update? [Yes/No/Edit]
+> Yes
+
+✅ Skill updated
+📋 Committed: chore(skills): reflect session learnings
+```
+
+## Skills
+
+Skills provide "always-on" guidance when writing code.
+
+### VILT Coding Standards
+
+Enforces when writing Vue/Laravel/TypeScript code:
+- `<script setup lang="ts">` syntax
+- TypeScript interfaces for props/emits
+- Composition API (no Options API)
+- `useForm()` for forms
+- Form Requests for validation
+- Happy path last pattern
+
+### Inertia Patterns
+
+Enforces when working with data fetching:
+- NEVER use axios, fetch, or HTTP clients
+- Use `router.reload()` for data fetching
+- Use `useForm()` for form handling
+- Use `router.visit()` for navigation
+- Access shared data via `usePage()`
+
+### Component Hierarchy
+
+Guides when creating Vue components:
+- Check ShadCN-Vue first (`@/components/ui/`)
+- Use FloatingLabelInput for ALL form fields
+- Never modify files in `@/components/ui/`
+- Use Tailwind utilities - no custom CSS
+
+### Reflection (Meta-Skill)
+
+Enables self-improving project-specific learning:
+- Learns from user corrections during sessions
+- Updates skill files in target project's `.claude/skills/`
+- Commits changes separately from code
+- Only runs when explicitly triggered
 
 ## Typical Workflow
 
-### 1. Seamless Review and Fix (Recommended)
+### Comprehensive Review and Fix
 
 ```bash
-# Make your code changes
-git add .
-git commit -m "Add user profile feature"
-
-# Review and automatically start fixing (one command!)
+# Review with all checks
 /code-review --fix
 
-# Review CODE_REVIEW.md in your editor
-# Fix issues interactively through the prompts
+# Security audit for sensitive features
+/security-audit
 
-# Verify fixes were applied correctly in your editor
-# Run tests
-php artisan test
+# Check query performance
+/optimize-queries
 
-# Re-run review to verify
+# Validate migrations before running
+/validate-migrations
+
+# Generate missing tests
+/generate-tests
+
+# Final review
 /code-review
-
-# Commit fixes
-git add .
-git commit -m "Apply code review fixes"
 ```
 
-### 2. Traditional Two-Step Workflow
+### Before Merge Request
 
 ```bash
-# Make your code changes
-git add .
-git commit -m "Add user profile feature"
-
-# Review your changes
-/code-review
-
-# Review CODE_REVIEW.md in your editor
-# See what issues were found
-
-# Fix issues interactively
-/code-fix
-
-# Or auto-fix critical issues
-/code-fix --yes-critical
-
-# Verify fixes were applied correctly in your editor
-# Run tests
-php artisan test
-
-# Re-run review to verify
-/code-review
-
-# Commit fixes
-git add .
-git commit -m "Apply code review fixes"
-```
-
-### 3. Quick Fix Workflow
-
-```bash
-# Review and immediately fix all critical issues (fully automated)
-/code-review --fix
-# Then choose "Yes to all [CRITICAL]" when prompted
-# Or run: /code-fix --critical-only --yes-critical
-
-# Review
-php artisan test
-git add . && git commit -m "Fix critical issues"
-```
-
-### 4. Before Merge Request
-
-```bash
-# Full review and interactive fixing (one command)
+# Full review
 /code-review --fix
 
-# Address all issues, then verify
+# Security check
+/security-audit
+
+# Verify no issues
 /code-review
 # Should show minimal or no issues
 
-# Create merge request
+# Push
 git push
 ```
 
 ## Issue Priorities
-
-The plugin categorizes issues into three priority levels:
 
 ### [CRITICAL] - Must Fix Before Merge
 - Debugging code (dd, dump, console.log)
 - Security vulnerabilities
 - Missing authorization checks
 - Improper Inertia usage (axios imports)
-- Breaking errors
 
 ### [IMPORTANT] - Should Fix Before Merge
 - Hardcoded strings needing translation
 - Code duplication (DRY violations)
+- TypeScript issues (any type, missing interfaces)
 - Laravel standard violations
-- Unnecessary comments
-- Performance issues (N+1 queries)
-- Missing validation
+- N+1 query issues
 
 ### [SUGGESTION] - Consider for Future
+- Performance optimisations (v-memo, shallowRef)
+- Accessibility improvements
 - Code style improvements
-- Minor refactoring opportunities
-- Documentation suggestions
-- Component organization
 
 ## Configuration
 
 ### .gitignore
 
-The plugin generates working files that typically should not be committed:
-
 ```gitignore
 # Code review working files
 CODE_REVIEW.md
 FIXES_APPLIED.md
+SECURITY_AUDIT.md
+QUERY_ANALYSIS.md
+MIGRATION_REVIEW.md
 ```
-
-However, some teams prefer to commit CODE_REVIEW.md to PRs for discussion. Choose what works for your workflow.
-
-### Laravel Guidelines
-
-The plugin respects Laravel coding standards from `~/.claude/laravel-php-guidelines.md`. Key standards enforced:
-
-- Typed properties over docblocks
-- Constructor property promotion
-- Happy path last (early returns)
-- Avoid else statements
-- Array notation for validation rules
-- Short nullable syntax: `?Type`
-- PSR-12 compliance
-
-## Examples
-
-### Example 1: Debug Code Detection
-
-**CODE_REVIEW.md:**
-```markdown
-## File: `app/Services/UserService.php`
-
-### Line 34: [CRITICAL] Debugging Code
-**Issue Type**: Debug Code
-**Problem**: Found dd() statement that should be removed
-**Why it matters**: Debugging code should never be committed to the repository
-**Fix**:
-Remove line 34: dd($data);
-```
-
-**Fix with:**
-```bash
-/code-fix --yes-critical
-```
-
-### Example 2: Translation Requirements
-
-**CODE_REVIEW.md:**
-```markdown
-## File: `resources/js/Pages/Dashboard.vue`
-
-### Line 23: [IMPORTANT] Translation Required
-**Issue Type**: Translation
-**Problem**: Hardcoded string "Welcome to Dashboard"
-**Why it matters**: Not translatable for multi-language support
-**Fix**:
-Replace with: {{ $t('dashboard.welcome') }}
-```
-
-**Fix with:**
-```bash
-/code-fix
-# Choose "Yes" when prompted
-```
-
-### Example 3: Code Duplication
-
-**CODE_REVIEW.md:**
-```markdown
-## Files: Multiple Mail Notification Classes
-
-### [IMPORTANT] Code Duplication - Extract to Trait
-**Issue Type**: Code Duplication / DRY Principle
-**Files Affected**:
-- app/Mail/CommentReactionNotification.php
-- app/Mail/CommentReplyNotification.php
-- app/Mail/CommentMentionNotification.php
-
-**Problem**: All 3 mail classes have identical sanitizeCommentContent() method
-**Why it matters**: Violates DRY principle. Bug fixes must be applied to all files
-**Fix**: Create app/Traits/SanitizesCommentContent.php and use trait in all classes
-```
-
-## Tips for Best Results
-
-### For Reviews
-
-1. **Use --fix flag** - Streamline your workflow with `/code-review --fix`
-2. **Commit your changes first** - Review works best with committed changes
-3. **Review early and often** - Don't wait until you have hundreds of changes
-4. **Review per feature** - Keep branches focused and reviewable
-5. **Check the full report** - Open CODE_REVIEW.md in your editor for details
-
-### For Fixes
-
-1. **Start with critical** - Fix security and debugging issues first
-2. **Review before applying** - Check the proposed fix makes sense
-3. **Test after fixing** - Always run tests after applying fixes
-4. **Use auto-approve wisely** - Great for obvious fixes like debug code removal
-5. **Skip when unsure** - If a fix doesn't look right, skip it and fix manually
-
-### For Teams
-
-1. **Run before pushing** - Catch issues before code review
-2. **Use in CI/CD** - Automate review generation in pipelines
-3. **Share CODE_REVIEW.md** - Include in PRs for discussion
-4. **Establish standards** - Agree on which issues warrant blocking merge
-
-## Troubleshooting
-
-### No CODE_REVIEW.md found
-- Run `/code-review` first before running `/code-fix`
-- Ensure you're in the project root directory
-
-### No files to review
-- Make sure you have committed or staged changes
-- Check you're on a branch (not detached HEAD)
-- Verify files are changed from base branch
-
-### Fixes not applying correctly
-- Check file hasn't changed since review
-- Verify line numbers still match
-- Review changes in your editor before continuing
-
-### Too many issues
-- Use filters: `--critical-only` or `--important-only`
-- Fix incrementally: Fix critical, test, then important
-- Use auto-approve for obvious fixes: `--yes-critical`
 
 ## Version History
 
 See [CHANGELOG.md](CHANGELOG.md) for detailed version history.
 
-Current version: **2.4.0**
+Current version: **3.1.0**
 
 ## Support
 

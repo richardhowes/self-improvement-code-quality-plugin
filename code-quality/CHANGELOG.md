@@ -7,6 +7,83 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2025-01-09
+
+### Added
+- **Self-Improving Reflection System**:
+  - `/reflect` command - Learn from session corrections and update project skills
+  - `reflection` agent - Analyses conversations for user corrections and preferences
+  - `reflection` skill - Meta-skill that guides the self-improvement process
+
+- **Project-Local Skills**:
+  - Reflection creates/updates skill files in target project's `.claude/skills/` directory
+  - Skills persist across sessions and improve over time
+  - All changes committed to Git with clear messages
+
+### How It Works
+1. Work normally with Claude Code
+2. Correct Claude when it makes mistakes
+3. Say "reflect" at end of session
+4. Claude extracts atomic rules from corrections
+5. Rules are saved to project's `.claude/skills/` files
+6. Future sessions automatically use the learned rules
+
+### Features
+- Explicit trigger only (user says "reflect") - never automatic
+- Atomic rules in "Do X / Never Y" format
+- Dated rules for tracking skill evolution
+- Conflict detection with existing rules
+- User approval required before applying changes
+- Separate commits for skill changes (not mixed with code)
+
+### Trigger Phrases
+- "reflect"
+- "don't do this again"
+- "remember this for next time"
+- "update your skills"
+
+## [3.0.0] - 2025-01-09
+
+### Added
+- **4 New Agents**:
+  - `security-scanner` - Comprehensive security vulnerability detection (XSS, SQL injection, mass assignment, missing authorization, exposed secrets, CSRF)
+  - `query-optimizer` - N+1 query detection, missing eager loading, inefficient query patterns, index recommendations
+  - `migration-validator` - Migration safety validation, rollback capability, MariaDB 10.0 compatibility, foreign key validation
+  - `test-writer` - Automated test generation for PHPUnit (Laravel) and Vitest (Vue)
+
+- **4 New Commands**:
+  - `/security-audit [base-branch] [file-paths...]` - Scan for security vulnerabilities, generates SECURITY_AUDIT.md
+  - `/optimize-queries [base-branch] [file-paths...]` - Analyse query performance, generates QUERY_ANALYSIS.md
+  - `/validate-migrations [base-branch] [file-paths...]` - Validate migration safety, generates MIGRATION_REVIEW.md
+  - `/generate-tests [base-branch] [file-paths...]` - Generate tests for changed files
+
+- **3 New Skills** (always-on guidance):
+  - `vilt-coding-standards` - Enforces VILT patterns when writing code (Composition API, Form Requests, TypeScript interfaces)
+  - `inertia-patterns` - Prevents axios usage, enforces useForm and router patterns
+  - `component-hierarchy` - Guides ShadCN-Vue vs custom component selection
+
+- **4 New Review Categories in vilt-reviewer**:
+  - Composable usage verification (ensure shared logic uses composables)
+  - TypeScript strictness checks (no any, proper typing)
+  - Performance patterns (v-memo, shallowRef, defineAsyncComponent)
+  - Accessibility (a11y) checks (alt text, aria-labels, form labels)
+
+- **Smart Fix Patterns in code-fixer**:
+  - Auto-generate translation keys with suggested lang file entries
+  - Complete trait extraction helper with step-by-step guidance
+  - Multi-step fix handling for complex refactoring
+
+### Changed
+- Plugin now includes 6 agents (up from 2)
+- Plugin now includes 6 commands (up from 2)
+- Plugin now includes 3 skills (up from 0)
+- Review checklist expanded from 8 to 12 categories
+- Enhanced code-fixer with intelligent suggestions
+
+### Documentation
+- Updated all documentation to reflect v3.0.0 capabilities
+- Added skill documentation in skills/ directories
+
 ## [2.4.0] - 2025-01-04
 
 ### Added
@@ -176,7 +253,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Documentation**: Documentation changes
 - **Migration**: Breaking changes requiring user action
 
-[Unreleased]: https://github.com/resrequest/resrequest-plugins/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/resrequest/resrequest-plugins/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/resrequest/resrequest-plugins/compare/v3.0.0...v3.1.0
+[3.0.0]: https://github.com/resrequest/resrequest-plugins/compare/v2.4.0...v3.0.0
 [2.4.0]: https://github.com/resrequest/resrequest-plugins/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/resrequest/resrequest-plugins/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/resrequest/resrequest-plugins/compare/v2.1.0...v2.2.0
